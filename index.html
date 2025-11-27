@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>XML y Programación - Guía Completa Ampliada</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header>
+        <div class="container">
+            <div class="profile-header">
+                <div class="profile-info">
+                    <h1>📄 Resumen de XML!</h1>
+                    <p>Guía Completa y Ampliada sobre XML y sus Aplicaciones</p>
+                </div>
+            </div>
+        </div>
+    </header>
+    
+    <div class="container main-content">
+        <section id="xml-content">
+            <p class="subtitle">Documentación exhaustiva sobre XML, desde fundamentos hasta aplicaciones avanzadas</p>
+            
+            <!-- Introducción -->
+            <div class="content-section">
+                <h3>📚 ¿Qué es XML?</h3>
+                <p>XML (eXtensible Markup Language) es un <span class="highlight">metalenguaje de marcado</span> que define un conjunto de reglas para la codificación de documentos de forma que sea legible tanto para humanos como para máquinas. A diferencia de HTML, que está diseñado para mostrar datos, XML está diseñado para transportar y almacenar datos.</p>
+                
+                <p>Fue desarrollado por el <strong>World Wide Web Consortium (W3C)</strong> en 1998 como una simplificación de SGML (Standard Generalized Markup Language). Desde entonces, se ha convertido en un estándar fundamental para el intercambio de datos entre sistemas heterogéneos.</p>
+                
+                <div class="info-box">
+                    <strong>💡 Dato importante:</strong> XML no es un lenguaje de programación, sino un lenguaje de marcado que permite definir la estructura y el significado de los datos.
+                </div>
+                
+                <h4>🎯 Características principales de XML</h4>
+                <ul>
+                    <li><strong>Extensible:</strong> Permite crear etiquetas personalizadas según las necesidades específicas del dominio</li>
+                    <li><strong>Auto-descriptivo:</strong> La estructura y el significado de los datos están contenidos dentro del mismo documento</li>
+                    <li><strong>Independiente de plataforma:</strong> Puede ser utilizado en cualquier sistema operativo o lenguaje de programación</li>
+                    <li><strong>Legible por humanos:</strong> A diferencia de formatos binarios, los humanos pueden leer y entender fácilmente el contenido</li>
+                    <li><strong>Jerárquico:</strong> Los datos se organizan en una estructura de árbol con relaciones padre-hijo</li>
+                    <li><strong>Validable:</strong> Se puede verificar que un documento cumple con una estructura definida mediante DTD o XML Schema</li>
+                    <li><strong>Separación de datos y presentación:</strong> Los datos están separados de cómo se muestran</li>
+                    <li><strong>Unicode:</strong> Soporta cualquier idioma mediante codificación UTF-8 o UTF-16</li>
+                </ul>
+            </div>
+
+            <!-- Estructura básica -->
+            <div class="content-section">
+                <h3>🏗️ Estructura básica de XML</h3>
+                <p>Un documento XML bien formado debe seguir ciertas reglas sintácticas estrictas. La estructura básica incluye varios componentes esenciales:</p>
+                
+                <div class="code-container">
+<span class="xml-tag">&lt;?xml version="1.0" encoding="UTF-8"?&gt;</span>
+<span class="xml-comment">&lt;!-- Declaración XML (prólogo) --&gt;</span>
+
+<span class="xml-comment">&lt;!-- Elemento raíz: debe ser único --&gt;</span>
+<span class="xml-tag">&lt;biblioteca</span> <span class="xml-attribute">nombre</span>=<span class="xml-value">"Biblioteca Central"</span> <span class="xml-attribute">fundacion</span>=<span class="xml-value">"1950"</span><span class="xml-tag">&gt;</span>
+    
+    <span class="xml-comment">&lt;!-- Elementos anidados con atributos y contenido --&gt;</span>
+    <span class="xml-tag">&lt;libro</span> <span class="xml-attribute">id</span>=<span class="xml-value">"001"</span> <span class="xml-attribute">categoria</span>=<span class="xml-value">"ficcion"</span> <span class="xml-attribute">disponible</span>=<span class="xml-value">"true"</span><span class="xml-tag">&gt;</span>
+        <span class="xml-tag">&lt;titulo</span> <span class="xml-attribute">idioma</span>=<span class="xml-value">"es"</span><span class="xml-tag">&gt;</span>Cien años de soledad<span class="xml-tag">&lt;/titulo&gt;</span>
+        <span class="xml-tag">&lt;autor&gt;</span>
+            <span class="xml-tag">&lt;nombre&gt;</span>Gabriel<span class="xml-tag">&lt;/nombre&gt;</span>
+            <span class="xml-tag">&lt;apellido&gt;</span>García Márquez<span class="xml-tag">&lt;/apellido&gt;</span>
+            <span class="xml-tag">&lt;nacionalidad&gt;</span>Colombiana<span class="xml-tag">&lt;/nacionalidad&gt;</span>
+        <span class="xml-tag">&lt;/autor&gt;</span>
+        <span class="xml-tag">&lt;publicacion&gt;</span>
+            <span class="xml-tag">&lt;año&gt;</span>1967<span class="xml-tag">&lt;/año&gt;</span>
+            <span class="xml-tag">&lt;editorial&gt;</span>Editorial Sudamericana<span class="xml-tag">&lt;/editorial&gt;</span>
+            <span class="xml-tag">&lt;pais&gt;</span>Argentina<span class="xml-tag">&lt;/pais&gt;</span>
+        <span class="xml-tag">&lt;/publicacion&gt;</span>
+        <span class="xml-tag">&lt;precio</span> <span class="xml-attribute">moneda</span>=<span class="xml-value">"USD"</span><span class="xml-tag">&gt;</span>15.99<span class="xml-tag">&lt;/precio&gt;</span>
+        <span class="xml-tag">&lt;isbn&gt;</span>978-0-06-088328-7<span class="xml-tag">&lt;/isbn&gt;</span>
+        <span class="xml-tag">&lt;resumen&gt;</span><span class="xml-tag">&lt;![CDATA[</span>
+            Una historia épica sobre la familia Buendía 
+            y el pueblo de Macondo. Obra maestra del 
+            realismo mágico latinoamericano.
+        <span class="xml-tag">]]&gt;&lt;/resumen&gt;</span>
+    <span class="xml-tag">&lt;/libro&gt;</span>
+    
+    <span class="xml-tag">&lt;libro</span> <span class="xml-attribute">id</span>=<span class="xml-value">"002"</span> <span class="xml-attribute">categoria</span>=<span class="xml-value">"ciencia"</span> <span class="xml-attribute">disponible</span>=<span class="xml-value">"false"</span><span class="xml-tag">&gt;</span>
+        <span class="xml-tag">&lt;titulo</span> <span class="xml-attribute">idioma</span>=<span class="xml-value">"en"</span><span class="xml-tag">&gt;</span>A Brief History of Time<span class="xml-tag">&lt;/titulo&gt;</span>
+        <span class="xml-tag">&lt;autor&gt;</span>
+            <span class="xml-tag">&lt;nombre&gt;</span>Stephen<span class="xml-tag">&lt;/nombre&gt;</span>
+            <span class="xml-tag">&lt;apellido&gt;</span>Hawking<span class="xml-tag">&lt;/apellido&gt;</span>
+            <span class="xml-tag">&lt;nacionalidad&gt;</span>Británica<span class="xml-tag">&lt;/nacionalidad&gt;</span>
+        <span class="xml-tag">&lt;/autor&gt;</span>
+        <span class="xml-tag">&lt;publicacion&gt;</span>
+            <span class="xml-tag">&lt;año&gt;</span>1988<span class="xml-tag">&lt;/año&gt;</span>
+            <span class="xml-tag">&lt;editorial&gt;</span>Bantam Books<span class="xml-tag">&lt;/editorial&gt;</span>
+            <span class="xml-tag">&lt;pais&gt;</span>Reino Unido<span class="xml-tag">&lt;/pais&gt;</span>
+        <span class="xml-tag">&lt;/publicacion&gt;</span>
+        <span class="xml-tag">&lt;precio</span> <span class="xml-attribute">moneda</span>=<span class="xml-value">"GBP"</span><span class="xml-tag">&gt;</span>12.50<span class="xml-tag">&lt;/precio&gt;</span>
+        <span class="xml-tag">&lt;isbn&gt;</span>978-0-553-10953-5<span class="xml-tag">&lt;/isbn&gt;</span>
+    <span class="xml-tag">&lt;/libro&gt;</span>
+    
+<span class="xml-tag">&lt;/biblioteca&gt;</span>
+                </div>
+                
+                <h4>📋 Componentes principales:</h4>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Componente</th>
+                            <th>Descripción</th>
+                            <th>Ejemplo</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Prólogo XML</strong></td>
+                            <td>Declara la versión y codificación</td>
+                            <td>&lt;?xml version="1.0" encoding="UTF-8"?&gt;</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Elementos</strong></td>
+                            <td>Contenedores de datos con etiquetas de apertura y cierre</td>
+                            <td>&lt;titulo&gt;...&lt;/titulo&gt;</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Atributos</strong></td>
+                            <td>Información adicional sobre elementos</td>
+                            <td>categoria="ficcion"</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Texto</strong></td>
+                            <td>Contenido dentro de los elementos</td>
+                            <td>Cien años de soledad</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Comentarios</strong></td>
+                            <td>Anotaciones no procesadas</td>
+                            <td>&lt;!-- comentario --&gt;</td>
+                        </tr>
+                        <tr>
+                            <td><strong>CDATA</strong></td>
+                            <td>Secciones de texto sin procesar</td>
+                            <td>&lt;![CDATA[texto]]&gt;</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Entidades</strong></td>
+                            <td>Referencias a caracteres especiales</td>
+                            <td>&amp;lt; &amp;gt; &amp;amp;</td>
+                        </tr>
+                    </tbody>
+                </table>
+                
+                <div class="warning-box">
+                    <strong>⚠️ Reglas importantes:</strong>
+                    <ul>
+                        <li>Todo documento XML debe tener un único elemento raíz</li>
+                        <li>Las etiquetas son sensibles a mayúsculas/minúsculas</li>
+                        <li>Todas las etiquetas deben cerrarse correctamente</li>
+                        <li>Los elementos deben estar correctamente anidados</li>
+                        <li>Los valores de atributos deben estar entre comillas</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Reglas de sintaxis -->
+            <div class="content-section">
+                <h3>✅ Reglas de sintaxis XML</h3>
+                
+                <h4>1. Documento bien formado (Well-formed)</h4>
+                <p>Un documento XML está "bien formado" si cumple con todas las reglas de sintaxis:</p>
+                
+                <div class="code-container">
+<span class="xml-comment">&lt;!-- ✅ CORRECTO --&gt;</span>
+<span class="xml-tag">&lt;mensaje&gt;</span>
+    <span class="xml-tag">&lt;de&gt;</span>Juan<span class="xml-tag">&lt;/de&gt;</span>
+    <span class="xml-tag">&lt;para&gt;</span>María<span class="xml-tag">&lt;/para&gt;</span>
+    <span class="xml-tag">&lt;texto&gt;</span>Hola, ¿cómo estás?<span class="xml-tag">&lt;/texto&gt;</span>
+<span class="xml-tag">&lt;/mensaje&gt;</span>
+
+<span class="xml-comment">&lt;!-- ❌ INCORRECTO - etiquetas no cerradas --&gt;</span>
+<span class="xml-tag">&lt;mensaje&gt;</span>
+    <span class="xml-tag">&lt;de&gt;</span>Juan
+    <span class="xml-tag">&lt;para&gt;</span>María<span class="xml-tag">&lt;/para&gt;</span>
+<span class="xml-tag">&lt;/mensaje&gt;</span>
+
+<span class="xml-comment">&lt;!-- ❌ INCORRECTO - anidamiento incorrecto --&gt;</span>
+<span class="xml-tag">&lt;mensaje&gt;</span>
+    <span class="xml-tag">&lt;de&gt;</span>Juan<span class="xml-tag">&lt;/para&gt;</span>
+    <span class="xml-tag">&lt;para&gt;</span>María<span class="xml-tag">&lt;/de&gt;</span>
+<span class="xml-tag">&lt;/mensaje&gt;</span>
+                </div>
+                
+                <h4>2. Caracteres especiales y entidades</h4>
+                <p>XML tiene cinco caracteres reservados que deben representarse mediante entidades:</p>
+                
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Carácter</th>
+                            <th>Entidad</th>
+                            <th>Descripción</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>&lt;</td>
+                            <td>&amp;lt;</td>
+                            <td>Menor que</td>
+                        </tr>
+                        <tr>
+                            <td>&gt;</td>
+                            <td>&amp;gt;</td>
+                            <td>Mayor que</td>
+                        </tr>
+                        <tr>
+                            <td>&amp;</td>
+                            <td>&amp;amp;</td>
+                            <td>Ampersand</td>
+                        </tr>
+                        <tr>
+                            <td>'</td>
+                            <td>&amp;apos;</td>
+                            <td>Apóstrofo</td>
+                        </tr>
+                        <tr>
+                            <td>"</td>
+                            <td>&amp;quot;</td>
+                            <td>Comillas</td>
+                        </tr>
+                    </tbody>
+                </table>
+                
+                <div class="code-container">
+<span class="xml-tag">&lt;formula&gt;</span>
+    Si a &amp;lt; b &amp;amp;&amp;amp; b &amp;lt; c, entonces a &amp;lt; c
+<span class="xml-tag">&lt;/formula&gt;</span>
+
+<span class="xml-tag">&lt;codigo&gt;&lt;![CDATA[</span>
+    if (x < 10 && y > 5) {
+        resultado = x + y;
+    }
+<span class="xml-tag">]]&gt;&lt;/codigo&gt;</span>
+                </div>
+            </div>
+
+            <!-- Usos principales -->
+            <div class="content-section">
+                <h3>🔧 Usos principales de XML</h3>
+                <p>XML se utiliza en una amplia variedad de aplicaciones y contextos profesionales:</p>
+                
+                <div class="example-grid">
+                    <div class="example-card">
+                        <div class="example-title">🔄 Intercambio de datos</div>
+                        <p>XML permite que aplicaciones diferentes compartan información de forma estructurada, independientemente de sus plataformas o lenguajes de programación. Usado en EDI, B2B, APIs REST.</p>
+                    </div>
+                    
+                    <div class="example-card">
+                        <div class="example-title">⚙️ Configuración</div>
+                        <p>Muchas aplicaciones (Apache, Maven, Android) utilizan archivos XML para guardar configuraciones y preferencias del sistema y usuario.</p>
+                    </div>
+                    
+                    <div class="example-card">
+                        <div class="example-title">🌐 Web Services</div>
+                        <p>Protocolos como SOAP, REST (parcialmente), WSDL y UDDI utilizan XML para estructurar mensajes entre servicios web distribuidos.</p>
+                    </div>
+                    
+                    <div class="example-card">
+                        <div class="example-title">📄 Formatos de documentos</div>
+                        <p>Office Open XML (docx, xlsx, pptx), OpenDocument (odt, ods), SVG, y muchos otros formatos están basados internamente en XML.</p>
+                    </div>
+                    
+                    <div class="example-card">
+                        <div class="example-title">🗄️ Bases de datos</div>
+                        <p>Sistemas como eXist-db, BaseX y MarkLogic están diseñados específicamente para almacenar y consultar datos XML nativamente con XQuery.</p>
+                    </div>
+                    
+                    <div class="example-card">
+                        <div class="example-title">📡 Sindicación</div>
+                        <p>Formatos como RSS 2.0 y Atom utilizan XML para distribuir contenido actualizado frecuentemente (blogs, podcasts, noticias).</p>
+                    </div>
+                    
+                    <div class="example-card">
+                        <div class="example-title">🎨 Gráficos vectoriales</div>
+                        <p>SVG (Scalable Vector Graphics) es un formato XML para crear gráficos vectoriales escalables usados en web e ilustración.</p>
+                    </div>
+                    
+                    <div class="example-card">
+                        <div class="example-title">📱 Desarrollo móvil</div>
+                        <p>Android usa XML extensivamente para definir layouts de interfaz, recursos, manifiestos y configuraciones de aplicaciones.</p>
+                    </div>
+                    
+                    <div class="example-card">
+                        <div class="example-title">🏗️ Metadatos</div>
+                        <p>Formatos como Dublin Core, MODS y METS usan XML para describir recursos digitales en bibliotecas y archivos.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Ejemplos avanzados -->
+            <div class="content-section">
+                <h3>💼 Ejemplos de XML en diferentes contextos</h3>
+                
+                <h4>1. Sistema de gestión de empleados</h4>
+                <div class="code-container">
+<span class="xml-tag">&lt;?xml version="1.0" encoding="UTF-8"?&gt;</span>
+<span class="xml-tag">&lt;empresa</span> <span class="xml-attribute">nombre</span>=<span class="xml-value">"TechCorp Solutions"</span> <span class="xml-attribute">fundacion</span>=<span class="xml-value">"2010"</span><span class="xml-tag">&gt;</span>
+    <span class="xml-tag">&lt;departamento</span> <span class="xml-attribute">id</span>=<span class="xml-value">"DEP001"</span> <span class="xml-attribute">nombre</span>=<span class="xml-value">"Desarrollo"</span><span class="xml-tag">&gt;</span>
+        <span class="xml-tag">&lt;empleado</span> <span class="xml-attribute">id</span>=<span class="xml-value">"EMP001"</span> <span class="xml-attribute">tipo</span>=<span class="xml-value">"tiempo_completo"</span><span class="xml-tag">&gt;</span>
+            <span class="xml-tag">&lt;datos_personales&gt;</span>
+                <span class="xml-tag">&lt;nombre&gt;</span>Ana<span class="xml-tag">&lt;/nombre&gt;</span>
+                <span class="xml-tag">&lt;apellido&gt;</span>Martínez<span class="xml-tag">&lt;/apellido&gt;</span>
+                <span class="xml-tag">&lt;fecha_nacimiento&gt;</span>1990-05-15<span class="xml-tag">&lt;/fecha_nacimiento&gt;</span>
+                <span class="xml-tag">&lt;genero&gt;</span>F<span class="xml-tag">&lt;/genero&gt;</span>
+            <span class="xml-tag">&lt;/datos_personales&gt;</span>
+            <span class="xml-tag">&lt;contacto&gt;</span>
+                <span class="xml-tag">&lt;email&gt;</span>ana.martinez@techcorp.com<span class="xml-tag">&lt;/email&gt;</span>
+                <span class="xml-tag">&lt;telefono&gt;</span>+1-555-0123<span class="xml-tag">&lt;/telefono&gt;</span>
+            <span class="xml-tag">&lt;/contacto&gt;</span>
+            <span class="xml-tag">&lt;puesto&gt;</span>
+                <span class="xml-tag">&lt;titulo&gt;</span>Desarrolladora Senior<span class="xml-tag">&lt;/titulo&gt;</span>
+                <span class="xml-tag">&lt;salario</span> <span class="xml-attribute">moneda</span>=<span class="xml-value">"USD"</span><span class="xml-tag">&gt;</span>85000<span class="xml-tag">&lt;/salario&gt;</span>
+                <span class="xml-tag">&lt;fecha_inicio&gt;</span>2018-03-15<span class="xml-tag">&lt;/fecha_inicio&gt;</span>
+            <span class="xml-tag">&lt;/puesto&gt;</span>
+        <span class="xml-tag">&lt;/empleado&gt;</span>
+    <span class="xml-tag">&lt;/departamento&gt;</span>
+<span class="xml-tag">&lt;/empresa&gt;</span>
+                </div>
+            </div>
+
+        </section>
+    </div>
+    
+    <footer>
+        <div class="container">
+            <p>&copy; 2025 Todos los derechos reservados</p>
+        </div>
+    </footer>
+</body>
+</html>
